@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA V2</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+body{margin:0;background:#080709;color:#fff;font-family:Arial,Helvetica,sans-serif}
+:root{--red:#ff2442;--muted:#a5a1aa}
+
+nav{
+position:fixed;z-index:10;top:0;left:0;right:0;
+height:76px;padding:0 5vw;display:flex;
+align-items:center;justify-content:space-between;
+background:#09080bee;border-bottom:1px solid #ffffff12;
+backdrop-filter:blur(15px)
+}
+
+.brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:900;letter-spacing:3px}
+.brand img{width:43px;height:43px;object-fit:cover;border-radius:10px}
+.brand b{color:var(--red)}
+nav .links{display:flex;gap:25px}
+nav a{color:#aaa;text-decoration:none;font-size:14px;font-weight:bold}
+nav a:hover{color:white}
+
+section{
+min-height:100vh;scroll-snap-align:start;
+display:flex;align-items:center;justify-content:center;
+padding:110px 7vw 70px;position:relative;overflow:hidden
+}
+
+section:before{
+content:"";position:absolute;width:650px;height:650px;
+border-radius:50%;background:#c9002414;
+filter:blur(90px);top:15%;left:calc(50% - 325px);
+pointer-events:none
+}
+
+.content{position:relative;z-index:1;width:100%;max-width:1100px;text-align:center}
+
+.eyebrow{
+display:inline-block;color:#ff7185;
+border:1px solid #ff244255;background:#ff24420d;
+padding:11px 18px;border-radius:40px;
+font-size:12px;font-weight:bold;letter-spacing:2px
+}
+
+.logo{
+width:min(230px,55vw);height:min(230px,55vw);
+object-fit:cover;border-radius:24px;margin:35px auto 20px;
+display:block;box-shadow:0 20px 70px #ff173322
+}
+
+h1{font-size:clamp(55px,10vw,112px);line-height:.95;margin:15px 0 25px;font-weight:950;letter-spacing:-5px}
+h1 span,h2 span{color:var(--red)}
+h2{font-size:clamp(35px,6vw,64px);margin:0 0 18px;letter-spacing:-2px}
+
+.lead{
+max-width:760px;margin:0 auto 30px;
+color:var(--muted);font-size:clamp(16px,2vw,20px);line-height:1.8
+}
+
+.btn{
+display:inline-block;padding:16px 25px;border-radius:12px;
+text-decoration:none;font-weight:bold;margin:7px;transition:.2s
+}
+.primary{background:var(--red);color:white;box-shadow:0 10px 35px #ff244233}
+.secondary{border:1px solid #ffffff24;color:white}
+.btn:hover{transform:translateY(-3px)}
+
+.grid{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:16px;margin-top:35px;text-align:left
+}
+
+.card{
+background:linear-gradient(145deg,#19151c,#0f0d12);
+border:1px solid #ffffff12;border-radius:18px;
+padding:24px;min-height:170px
+}
+
+.symbol{font-size:25px;color:var(--red)}
+.card h3{margin:14px 0 8px}
+.card p,.step p{margin:0;color:var(--muted);line-height:1.65;font-size:14px}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:35px}
+.step{padding:25px;border:1px solid #ffffff16;background:#141116;border-radius:16px}
+.num{color:var(--red);font-size:30px;font-weight:900}
+
+.team{
+display:grid;grid-template-columns:repeat(2,minmax(0,260px));
+justify-content:center;gap:20px;margin-top:35px
+}
+
+.person{padding:32px;background:#151218;border:1px solid #ffffff18;border-radius:20px}
+.avatar{
+width:75px;height:75px;border-radius:50%;margin:0 auto 15px;
+display:grid;place-items:center;
+background:linear-gradient(135deg,#ff2442,#650012);
+font-size:25px;font-weight:900
+}
+.person p{color:var(--muted);margin:0}
+
+.dots{
+position:fixed;right:22px;top:50%;
+transform:translateY(-50%);z-index:12;
+display:grid;gap:12px
+}
+.dots a{width:9px;height:9px;background:#555;border-radius:20px;display:block}
+.dots a.active{height:30px;background:var(--red)}
+
+.hint{
+position:absolute;bottom:25px;left:0;right:0;
+color:#777;font-size:11px;letter-spacing:3px;text-align:center
+}
+
+@media(max-width:700px){
+nav{height:65px;padding:0 15px}
+nav .links{gap:11px}
+nav a{font-size:11px}
+.brand{font-size:18px;gap:7px}
+.brand img{width:34px;height:34px}
+.grid{grid-template-columns:1fr 1fr}
+.steps{grid-template-columns:1fr}
+h1{letter-spacing:-3px}
+section{padding-left:6vw;padding-right:6vw}
+}
+
+@media(max-width:430px){
+nav .links a:nth-child(2),nav .links a:nth-child(5){display:none}
+.grid{grid-template-columns:1fr}
+.team{grid-template-columns:1fr 1fr}
+.person{padding:22px 10px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="brand">
+<img src="https://55acfc90e3.cbaul-cdnwnd.com/96a2f5cfa15accceb1c2ceab883e3db4/200000013-0c75c0c75f/IMG-20261112-WA0081%287%29.jpeg?ph=55acfc90e3" alt="NOVA Logo">
+NOVA<b>.</b>
+</div>
+
+<div class="links">
+<a href="#home">Home</a>
+<a href="#features">Features</a>
+<a href="#start">Start</a>
+<a href="#team">Team</a>
+<a href="#about">About</a>
+</div>
+</nav>
+
+<div class="dots">
+<a href="#home" class="active"></a>
+<a href="#features"></a>
+<a href="#start"></a>
+<a href="#team"></a>
+<a href="#about"></a>
+</div>
+
+<section id="home">
+<div class="content">
+<div class="eyebrow">● THE NEXT GENERATION OF WHATSAPP BOTS</div>
+
+<img class="logo" src="https://55acfc90e3.cbaul-cdnwnd.com/96a2f5cfa15accceb1c2ceab883e3db4/200000013-0c75c0c75f/IMG-20261112-WA0081%287%29.jpeg?ph=55acfc90e3" alt="NOVA Logo">
+
+<h1>NOVA <span>V2</span></h1>
+
+<p class="lead">
+Mehr als nur ein WhatsApp-Bot. Moderation, Economy,
+Entertainment und viele weitere Funktionen in einem einzigen System.
+</p>
+
+<a class="btn primary" href="#features">Discover NOVA →</a>
+<a class="btn secondary" href="#start">Get Started</a>
+</div>
+<div class="hint">SCROLL TO EXPLORE ↓</div>
+</section>
+
+<section id="features">
+<div class="content">
+<div class="eyebrow">POWERFUL SYSTEM</div>
+<h2>Alles in <span>einem System.</span></h2>
+<p class="lead">
+NOVA verbindet hilfreiche Gruppen-Tools mit einem umfangreichen Economy- und Entertainment-System.
+</p>
+
+<div class="grid">
+<div class="card">
+<div class="symbol">◈</div>
+<h3>Moderation</h3>
+<p>Anti-Spam, Anti-Link, Warnungen und weitere Tools für besser organisierte Gruppen.</p>
+</div>
+
+<div class="card">
+<div class="symbol">₵</div>
+<h3>Economy</h3>
+<p>Coins, Bank, Firmen, Upgrades und Ranglisten – baue dein virtuelles Vermögen auf.</p>
+</div>
+
+<div class="card">
+<div class="symbol">⌘</div>
+<h3>Clans & Social</h3>
+<p>Gründe Clans, lade Mitglieder ein und vergleiche dich mit anderen Gruppen.</p>
+</div>
+
+<div class="card">
+<div class="symbol">✦</div>
+<h3>Games</h3>
+<p>Minigames und Challenges für aktive Gruppen.</p>
+</div>
+
+<div class="card">
+<div class="symbol">AI</div>
+<h3>KI-Assistent</h3>
+<p>Stelle Fragen an den integrierten AI-Befehl direkt im Chat.</p>
+</div>
+
+<div class="card">
+<div class="symbol">▣</div>
+<h3>Creator & Extras</h3>
+<p>Community-Funktionen wie Creator-Bereiche, Statistiken und weitere Erweiterungen.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="start">
+<div class="content">
+<div class="eyebrow">QUICK START</div>
+<h2>In wenigen Schritten <span>startklar.</span></h2>
+<p class="lead">
+So funktioniert der Einstieg. Die Verfügbarkeit einzelner Funktionen hängt von der Bot-Konfiguration ab.
+</p>
+
+<div class="steps">
+<div class="step">
+<div class="num">01</div>
+<h3>Gruppe öffnen</h3>
+<p>Gehe in eine WhatsApp-Gruppe, in der NOVA aktiv ist.</p>
+</div>
+
+<div class="step">
+<div class="num">02</div>
+<h3>Datenschutz</h3>
+<p>Akzeptiere die Datenschutzbedingungen mit <b>/dsgvo accept</b>.</p>
+</div>
+
+<div class="step">
+<div class="num">03</div>
+<h3>Registrieren</h3>
+<p>Schreibe dem Bot privat <b>/register DeinName</b>.</p>
+</div>
+</div>
+
+<a class="btn primary" href="#team">Meet the Team →</a>
+</div>
+</section>
+
+<section id="team">
+<div class="content">
+<div class="eyebrow">THE PEOPLE BEHIND NOVA</div>
+<h2>Meet the <span>Team.</span></h2>
+<p class="lead">Die beiden Owner hinter NOVA.</p>
+
+<div class="team">
+<div class="person">
+<div class="avatar">Y</div>
+<h3>Yannik</h3>
+<p>Owner</p>
+</div>
+
+<div class="person">
+<div class="avatar">F</div>
+<h3>Finn</h3>
+<p>Owner · Developer</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="content">
+<div class="eyebrow">ABOUT NOVA</div>
+<h2>Built for <span>communities.</span></h2>
+
+<p class="lead">
+NOVA ist ein WhatsApp-Bot mit zahlreichen Funktionen.
+V2 verbindet Economy, Moderation, Community und Entertainment in einem modernen Konzept.
+</p>
+
+<p class="lead">
+Credits: Finn aka axo für die eigenständige Entwicklung von NOVA V2 sowie allen, die Designs und Ideen beigesteuert haben.
+</p>
+
+<a class="btn primary" href="#home">Back to top ↑</a>
+<a class="btn secondary" href="index.html">Zurück zu V1</a>
+</div>
+</section>
+
+<script>
+const sections=[...document.querySelectorAll('section')];
+const dots=[...document.querySelectorAll('.dots a')];
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting){
+let i=sections.indexOf(e.target);
+dots.forEach((d,n)=>d.classList.toggle('active',n===i));
+}
+});
+},{threshold:.55});
+
+sections.forEach(s=>observer.observe(s));
+</script>
+
+</body>
+</html>
